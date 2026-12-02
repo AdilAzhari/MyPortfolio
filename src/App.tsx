@@ -1,11 +1,11 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import ErrorBoundary from './components/ErrorBoundary';
-import Sidebar from './components/Sidebar';
+import Sidebar, { primaryButton } from './components/Sidebar';
 import Spotlight from './components/Spotlight';
 import Section from './components/Section';
 import EntryCard from './components/EntryCard';
-import { about, experience, openSource, profile, projects, type Entry } from './data/portfolio';
+import { about, caseStudies, experience, openSource, profile, projectInquiry, projects, services, type Entry } from './data/portfolio';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { posts } from './data/posts';
@@ -68,6 +68,33 @@ const MoreLink: React.FC<{ href: string; children: React.ReactNode }> = ({ href,
   </div>
 );
 
+const CaseStudies = () => (
+  <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {caseStudies.map((study) => (
+      <article id={study.id} key={study.id} className="scroll-mt-8 overflow-hidden rounded-xl border border-slate-700 bg-slate-800/50">
+        {study.image ? (
+          <img src={study.image} alt={study.imageAlt} width={640} height={400} loading="lazy"
+            className="aspect-video w-full object-cover object-top" />
+        ) : (
+          <div className="flex aspect-video items-center justify-center bg-slate-950/70 px-4 text-center text-sm font-medium text-teal-200">
+            Request → Result saved → Retry returns the same result
+          </div>
+        )}
+        <div className="p-5">
+          <h3 className="text-lg font-semibold text-slate-100">{study.title}</h3>
+          <p className="mt-2 text-sm leading-relaxed text-slate-200">{study.summary}</p>
+          <p className="mt-2 text-sm leading-relaxed">{study.role}</p>
+          <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium text-teal-300">
+            <a href={study.href} className="underline underline-offset-4">{study.link}</a>
+            {study.demo && <a href={study.demo} className="underline underline-offset-4">Live demo</a>}
+            {study.package && <a href={study.package} className="underline underline-offset-4">Packagist</a>}
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+);
+
 function App({ path }: { path: string }) {
   const postSlug = path.match(/^\/writing\/([\w-]+)\/?$/)?.[1];
   const currentPost = posts.find((p) => p.slug === postSlug);
@@ -91,26 +118,39 @@ function App({ path }: { path: string }) {
     <ErrorBoundary>
       <div className="relative">
         <Spotlight />
-        <div className="mx-auto min-h-screen max-w-screen-xl px-6 py-12 font-sans md:px-12 md:py-20 lg:px-24 lg:py-0">
-          <div className="lg:flex lg:justify-between lg:gap-4">
-            <Sidebar />
+        <div className="mx-auto min-h-screen max-w-screen-xl px-6 py-8 font-sans md:px-12 md:py-12">
+          <Sidebar />
+          <main id="main-content" tabIndex={-1} className="pt-10">
+            <Section id="projects" label="Selected work">
+              <CaseStudies />
+            </Section>
 
-            <main id="main-content" className="pt-24 lg:w-1/2 lg:py-24">
-              <Section id="about" label="About">
-                {about.map((paragraph) => (
-                  <p key={paragraph} className="mb-4 leading-relaxed">
-                    {paragraph}
-                  </p>
+            <Section id="services" label="How I can help">
+              <ul className="grid gap-5 sm:grid-cols-3">
+                {services.map(({ title, description }) => (
+                  <li key={title} className="rounded-lg border border-slate-700 p-5">
+                    <h3 className="font-semibold text-slate-100">{title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed">{description}</p>
+                  </li>
                 ))}
-              </Section>
+              </ul>
+              <a href={projectInquiry} className={`mt-5 ${primaryButton}`}>Discuss a project</a>
+            </Section>
 
+            <div className="max-w-3xl">
               <Section id="experience" label="Experience">
                 <EntryList entries={experience} />
                 <MoreLink href={profile.resume}>View Full Résumé</MoreLink>
               </Section>
 
-              <Section id="projects" label="Projects">
-                <EntryList entries={projects} />
+              <Section id="about" label="About">
+                {about.map((paragraph) => (
+                  <p key={paragraph} className="mb-4 leading-relaxed">{paragraph}</p>
+                ))}
+              </Section>
+
+              <Section id="more-projects" label="More projects">
+                <EntryList entries={projects.filter(({ title }) => !caseStudies.some((study) => title.startsWith(`${study.title} —`)))} />
                 <MoreLink href={profile.github}>View All Projects on GitHub</MoreLink>
               </Section>
 
@@ -123,6 +163,10 @@ function App({ path }: { path: string }) {
               </Section>
 
               <footer className="max-w-md pb-16 text-sm text-slate-400 sm:pb-0">
+                <div className="mb-4 flex gap-4">
+                  <a href={profile.github} className="text-teal-300 underline underline-offset-4">GitHub</a>
+                  <a href={profile.linkedin} className="text-teal-300 underline underline-offset-4">LinkedIn</a>
+                </div>
                 <p>
                   {'Built with Preact and Tailwind CSS, deployed on Vercel. Layout inspired by '}
                   <a
@@ -140,8 +184,8 @@ function App({ path }: { path: string }) {
                   .
                 </p>
               </footer>
-            </main>
-          </div>
+            </div>
+          </main>
         </div>
       </div>
       <Analytics />

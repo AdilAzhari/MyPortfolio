@@ -52,11 +52,16 @@ const watch = async (page: Page) => {
 test('home page is prerendered, hydrates and reacts to scrolling', async ({ page, request }) => {
   const raw = await (await request.get('/')).text();
   expect(raw).toContain('<div id="root"><');
+  expect(raw).toContain('I build and improve Laravel apps for payments, bookings, and multi-tenant SaaS.');
+  expect(raw).toContain('/writing/kilat-last-slot-race');
 
   const problems = await watch(page);
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Adil Omer');
-  for (const section of ['about', 'experience', 'projects', 'open-source', 'writing']) {
+  const hero = page.getByRole('banner');
+  await expect(hero.getByRole('link', { name: 'Discuss a project' })).toHaveAttribute('href', /subject=Laravel%20project%20inquiry/);
+  await expect(hero.getByRole('link', { name: 'View résumé' })).toHaveAttribute('href', '/resume/Adil_Omer_Resume.pdf');
+  for (const section of ['about', 'experience', 'projects', 'services', 'open-source', 'writing']) {
     await expect(page.locator(`#${section}`)).toBeAttached();
   }
 

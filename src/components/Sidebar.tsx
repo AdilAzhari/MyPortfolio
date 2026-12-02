@@ -1,107 +1,61 @@
-import React from 'react';
-import { FileText, Github, Linkedin, Mail, MapPin } from 'lucide-react';
-import { profile } from '../data/portfolio';
+import { FileText, Mail, MapPin } from 'lucide-react';
+import { horizonFix, profile, projectInquiry } from '../data/portfolio';
 import { useActiveSection } from '../hooks/useActiveSection';
 
 const sections = [
-  { id: 'about', label: 'About' },
+  { id: 'projects', label: 'Selected work' },
+  { id: 'services', label: 'Services' },
   { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
+  { id: 'about', label: 'About' },
   { id: 'open-source', label: 'Open Source' },
   { id: 'writing', label: 'Writing' },
 ];
 
-const sectionIds = sections.map((s) => s.id);
+const sectionIds = sections.map(({ id }) => id);
 
-const socials = [
-  { icon: Github, href: profile.github, label: 'GitHub' },
-  { icon: Linkedin, href: profile.linkedin, label: 'LinkedIn' },
-  { icon: Mail, href: `mailto:${profile.email}`, label: 'Email' },
-  { icon: FileText, href: profile.resume, label: 'Résumé' },
-];
+export const primaryButton = 'inline-flex min-h-11 items-center gap-2 rounded-md bg-teal-300 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-teal-200 focus-visible:bg-teal-200';
+const secondaryButton = 'inline-flex min-h-11 items-center gap-2 rounded-md border border-slate-600 px-4 py-2 text-sm font-semibold text-slate-100 hover:border-teal-300 hover:text-teal-300';
 
-const Sidebar: React.FC = () => {
+export default function Sidebar() {
   const active = useActiveSection(sectionIds);
 
   return (
-    <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-1/2 lg:flex-col lg:justify-between lg:py-24 [@media(min-width:1024px)_and_(max-height:760px)]:py-12">
-      <div>
-        <h1 className="text-4xl font-bold tracking-tight text-slate-200 sm:text-5xl">
-          <a href="/">{profile.name}</a>
-        </h1>
-        <h2 className="mt-3 text-lg font-medium tracking-tight text-slate-200 sm:text-xl">{profile.title}</h2>
-        <p className="mt-4 max-w-xs leading-normal">{profile.pitch}</p>
-        <p className="mt-3 flex items-center gap-1.5 text-sm text-slate-400">
-          <MapPin className="h-3.5 w-3.5" />
-          {profile.location}
-        </p>
-
-        <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-300">
-          <span className="relative flex h-2 w-2" aria-hidden="true">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-300 opacity-60 motion-reduce:animate-none" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-teal-300" />
-          </span>
-          {profile.availability}
-        </p>
-
-        <div className="mt-4">
-          <a
-            href={`mailto:${profile.email}?subject=${encodeURIComponent('Backend Laravel role')}`}
-            className="inline-flex items-center gap-2 rounded-md border border-teal-300/60 px-4 py-2 text-sm font-semibold text-teal-300 transition hover:bg-teal-400/10 focus-visible:bg-teal-400/10 motion-reduce:transition-none"
-          >
-            <Mail className="h-4 w-4" aria-hidden="true" />
-            Get in touch
-          </a>
+    <header>
+      <div className="grid items-center gap-9 py-6 sm:py-10 lg:grid-cols-2 lg:gap-14">
+        <div>
+          <h1 className="text-4xl font-bold tracking-tight text-slate-100 sm:text-5xl">{profile.name}</h1>
+          <h2 className="mt-4 max-w-lg text-xl font-semibold leading-snug text-slate-100 sm:text-2xl">{profile.pitch}</h2>
+          <p className="mt-4 max-w-md leading-relaxed">{profile.summary}</p>
+          <p className="mt-4 flex items-center gap-2 text-sm text-slate-400">
+            <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
+            {`${profile.location} · ${profile.availability}`}
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href={projectInquiry} className={primaryButton}><Mail className="h-4 w-4" aria-hidden="true" />Discuss a project</a>
+            <a href={profile.resume} className={secondaryButton}><FileText className="h-4 w-4" aria-hidden="true" />View résumé</a>
+          </div>
+          <p className="mt-5 text-sm text-slate-300">
+            School SaaS serving 500 students <span aria-hidden="true">·</span>{' '}
+            <a href={horizonFix} className="text-teal-300 underline underline-offset-4">Merged fix in Laravel Horizon</a>
+          </p>
         </div>
 
-        <nav className="nav hidden lg:block" aria-label="In-page jump links">
-          <ul className="mt-10 w-max">
-            {sections.map(({ id, label }) => {
-              const isActive = active === id;
-              return (
-                <li key={id}>
-                  <a className="group flex items-center py-3" href={`#${id}`} aria-current={isActive ? 'location' : undefined}>
-                    <span
-                      className={`mr-4 h-px transition-all motion-reduce:transition-none group-hover:w-16 group-hover:bg-slate-200 group-focus-visible:w-16 group-focus-visible:bg-slate-200 ${
-                        isActive ? 'w-16 bg-slate-200' : 'w-8 bg-slate-600'
-                      }`}
-                    />
-                    <span
-                      className={`text-xs font-bold uppercase tracking-widest group-hover:text-slate-200 group-focus-visible:text-slate-200 ${
-                        isActive ? 'text-slate-200' : 'text-slate-400'
-                      }`}
-                    >
-                      {label}
-                    </span>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-      </div>
+        <figure className="overflow-hidden rounded-xl border border-slate-700 bg-slate-800/50">
+          <a href="#kilat" className="block hover:text-teal-300" aria-label="Jump to Kilat Car Wash">
+            <img src="/projects/kilat.webp" width={640} height={400} alt="Kilat Car Wash application screenshot" className="w-full" fetchPriority="high" />
 
-      <ul className="ml-1 mt-8 flex items-center" aria-label="Social media">
-        {socials.map(({ icon: Icon, href, label }) => {
-          const external = href.startsWith('http');
-          return (
-            <li key={label} className="mr-5 shrink-0 text-xs">
-              <a
-                className="block hover:text-slate-200"
-                href={href}
-                target={external || href.endsWith('.pdf') ? '_blank' : undefined}
-                rel={external ? 'noreferrer noopener' : undefined}
-                aria-label={`${label}${external ? ' (opens in a new tab)' : ''}`}
-                title={label}
-              >
-                <Icon className="h-6 w-6" />
-              </a>
-            </li>
-          );
-        })}
-      </ul>
+          </a>
+          <figcaption className="px-4 py-3 text-sm">Kilat Car Wash · Multi-branch bookings and live queues</figcaption>
+        </figure>
+      </div>
+      <nav aria-label="In-page jump links" className="mt-4 flex flex-wrap gap-x-5 border-y border-slate-700">
+        {sections.map(({ id, label }) => (
+          <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}
+            className="flex min-h-11 items-center text-sm font-medium text-slate-300 hover:text-teal-300 aria-[current=location]:text-teal-300">
+            {label}
+          </a>
+        ))}
+      </nav>
     </header>
   );
-};
-
-export default Sidebar;
+}

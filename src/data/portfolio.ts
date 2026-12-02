@@ -4,6 +4,7 @@ export interface Entry {
   subtitle?: string;
   href?: string;
   description: string;
+  highlights?: string[];
   tags: string[];
   links?: { label: string; href: string }[];
   thumb?: string;
@@ -14,7 +15,8 @@ export interface Entry {
 export const profile = {
   name: 'Adil Omer',
   title: 'Backend-focused Laravel Engineer',
-  pitch: 'I build secure, well-tested Laravel systems that stay correct under real-world load, and contribute fixes upstream to projects like Laravel Horizon.',
+  pitch: 'I build and improve Laravel apps for payments, bookings, and multi-tenant SaaS.',
+  summary: 'I help teams ship features, integrate payments and APIs, and fix problems like double bookings, duplicate requests, and data leaking between accounts.',
   location: 'Shah Alam, Malaysia',
   availability: 'Open to backend Laravel roles · remote or relocation',
   email: 'adilazhariosman@gmail.com',
@@ -22,6 +24,63 @@ export const profile = {
   linkedin: 'https://linkedin.com/in/adil-azhari-omer',
   resume: '/resume/Adil_Omer_Resume.pdf',
 };
+
+export const horizonFix = 'https://github.com/laravel/horizon/pull/1819';
+
+const inquiry = new URLSearchParams({
+  subject: 'Laravel project inquiry',
+  body: 'Hi Adil,\n\nI’d like help with:\n\nOur current tech stack:\n\nOur target timeline:\n',
+});
+
+export const projectInquiry = `mailto:${profile.email}?${inquiry.toString().replace(/\+/g, '%20')}`;
+
+export const services = [
+  {
+    title: 'Laravel builds and feature delivery',
+    description: 'Build a booking platform, add an operations dashboard, or ship the next feature in an existing Laravel app.',
+  },
+  {
+    title: 'Payments and API integrations',
+    description: 'Connect payment gateways, webhooks, and third-party APIs with retry handling and automated tests.',
+  },
+  {
+    title: 'Reliability fixes',
+    description: 'Diagnose production bugs, fix duplicate requests and booking conflicts, and add regression tests.',
+  },
+];
+
+export const caseStudies = [
+  {
+    id: 'kilat',
+    title: 'Kilat Car Wash',
+    summary: 'Multi-branch booking and live wash queues, with safeguards against two customers taking the same slot.',
+    role: 'I developed the QR booking flow and worked on the live queue and branch operations features.',
+    image: '/projects/kilat.webp',
+    imageAlt: 'Kilat Car Wash application screenshot',
+    href: '/writing/kilat-last-slot-race',
+    link: 'Read the booking case study',
+  },
+  {
+    id: 'madarik',
+    title: 'Madarik',
+    summary: 'School management software used at a school of 500 students, designed to keep each school’s records separate.',
+    role: 'I built the Laravel tenant-scoping layer and tested that requests could not access another school’s records.',
+    image: '/projects/madarik.webp',
+    imageAlt: 'Madarik school management application screenshot',
+    href: '/writing/madarik-tenant-isolation',
+    link: 'Read the data isolation case study',
+    demo: 'https://madarik.aljebal-albeedos.com',
+  },
+  {
+    id: 'laravel-idempotency',
+    title: 'Laravel Idempotency',
+    summary: 'Safe retries for API requests and queued jobs when a client misses the first response.',
+    role: 'I maintain the published package and built per-user idempotency keys, duplicate detection, and response replay.',
+    href: '/writing/idempotency-keys-per-user',
+    link: 'Read the safe retries case study',
+    package: 'https://packagist.org/packages/adilazhari/laravel-idempotency',
+  },
+];
 
 export const about: string[] = [
   "I'm a backend-focused PHP/Laravel engineer with 4 years of experience building business-critical applications — REST APIs, transactional workflows, event-driven systems, and multi-tenant SaaS platforms.",
@@ -34,8 +93,12 @@ export const experience: Entry[] = [
     period: 'Oct 2025 — Present',
     title: 'Full-Stack PHP/Laravel Engineer',
     subtitle: 'Sentients AI',
-    description:
-      'Driving the Nexo 2.0 multi-vendor marketplace rebuild: assessed the legacy app (surfacing payments never marked paid, cross-tenant vendor routes and staging wired to the production DB), wrote the v2 spec and ADRs, set up a CI quality gate (Pint, Larastan level 6, Pest architecture tests), and built the Vue 3 + Inertia 3 + TypeScript frontend foundation with its own Node 24 CI job. Cleared 11 Composer and Symfony security advisories that were blocking CI. Also build synchronization workflows with third-party REST APIs and tune queries, indexing and Redis caching.',
+    description: 'Driving the Nexo 2.0 multi-vendor marketplace rebuild at Sentients AI.',
+    highlights: [
+      'Audited legacy payment and vendor-isolation workflows and wrote the rebuild specification and architecture decisions.',
+      'Set up Laravel CI with Pint, Larastan, and Pest architecture tests, and cleared 11 dependency advisories that blocked CI.',
+      'Built the Vue 3, Inertia, and TypeScript frontend foundation and added a dedicated Node CI job.',
+    ],
     tags: ['Laravel', 'PHP', 'MySQL', 'Redis', 'Vue 3', 'TypeScript', 'Pest'],
   },
   {
@@ -133,7 +196,7 @@ export const openSource: Entry[] = [
     period: 'Sep 2026',
     title: 'laravel/horizon',
     subtitle: 'Contributor · Merged',
-    href: 'https://github.com/laravel/horizon/pull/1819',
+    href: horizonFix,
     description:
       'Fixed the dashboard showing "Delayed Until" as the same time as "Pushed" for jobs delayed with a DateInterval/CarbonInterval — the idiomatic way to express a delay in Laravel. Merged into the official Laravel queue dashboard (fixes #1668).',
     tags: ['Laravel', 'Queues', 'PHP'],

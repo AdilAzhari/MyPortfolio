@@ -61,6 +61,11 @@ const EntryCard: React.FC<{ entry: Entry }> = ({ entry }) => {
         </h3>
         {(thumb || image) && <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-slate-400">{period}</p>}
         <p className="mt-2 text-sm leading-normal">{description}</p>
+        {entry.highlights && (
+          <ul className="mt-2 list-disc space-y-1 pl-4 text-sm leading-normal">
+            {entry.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+          </ul>
+        )}
 
         {links && (
           <ul className="relative z-10 mt-2 flex flex-wrap" aria-label="Related links">
