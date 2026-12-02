@@ -44,10 +44,11 @@ const applyMeta = (html, page) => {
   out = setContent(out, 'name="twitter:description"', page.description);
   out = out.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${page.url}$2`);
   if (page.noindex) out = setContent(out, 'name="robots"', 'noindex');
-  if (page.ogImage) {
-    out = setContent(out, 'property="og:image"', page.ogImage.url);
-    out = setContent(out, 'property="og:image:alt"', page.ogImage.alt);
-    out = setContent(out, 'name="twitter:image"', page.ogImage.url);
+  const shareImage = page.ogImage ?? page.shareImage;
+  if (shareImage) {
+    out = setContent(out, 'property="og:image"', shareImage.url);
+    out = setContent(out, 'property="og:image:alt"', shareImage.alt);
+    out = setContent(out, 'name="twitter:image"', shareImage.url);
   }
   if (page.jsonLd) {
     // Only the "<" needs escaping inside a JSON script block.

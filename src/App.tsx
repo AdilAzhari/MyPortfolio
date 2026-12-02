@@ -5,13 +5,15 @@ import Sidebar, { primaryButton } from './components/Sidebar';
 import Spotlight from './components/Spotlight';
 import Section from './components/Section';
 import EntryCard from './components/EntryCard';
-import { about, caseStudies, experience, openSource, profile, projectInquiry, projects, services, type Entry } from './data/portfolio';
+import { about, caseStudies, experience, landingPages, openSource, profile, projectInquiry, projects, services, type Entry } from './data/portfolio';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { posts } from './data/posts';
 import PostPage from './components/PostPage';
 import NotFound from './components/NotFound';
+import PortfolioLanding from './components/PortfolioLanding';
 import { formatDate } from './utils/date';
+import { trackPortfolioClick } from './utils/analytics';
 
 
 const WritingList: React.FC = () => (
@@ -58,6 +60,7 @@ const MoreLink: React.FC<{ href: string; children: React.ReactNode }> = ({ href,
       href={href}
       target="_blank"
       rel="noreferrer noopener"
+      onClick={href === profile.resume ? () => trackPortfolioClick('resume_click', 'experience') : undefined}
       className="group inline-flex items-baseline font-semibold leading-tight text-slate-200 hover:text-teal-300 focus-visible:text-teal-300"
     >
       <span className="border-b border-transparent pb-px transition group-hover:border-teal-300 motion-reduce:transition-none">
@@ -85,7 +88,8 @@ const CaseStudies = () => (
           <p className="mt-2 text-sm leading-relaxed text-slate-200">{study.summary}</p>
           <p className="mt-2 text-sm leading-relaxed">{study.role}</p>
           <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium text-teal-300">
-            <a href={study.href} className="underline underline-offset-4">{study.link}</a>
+            <a href={study.href} className="underline underline-offset-4"
+              onClick={() => trackPortfolioClick('case_study_click', 'selected-work', study.id)}>{study.link}</a>
             {study.demo && <a href={study.demo} className="underline underline-offset-4">Live demo</a>}
             {study.package && <a href={study.package} className="underline underline-offset-4">Packagist</a>}
           </div>
@@ -98,6 +102,9 @@ const CaseStudies = () => (
 function App({ path }: { path: string }) {
   const postSlug = path.match(/^\/writing\/([\w-]+)\/?$/)?.[1];
   const currentPost = posts.find((p) => p.slug === postSlug);
+  const cleanPath = path.replace(/\/$/, '');
+  const landing = (Object.keys(landingPages) as (keyof typeof landingPages)[])
+    .find((key) => landingPages[key].path === cleanPath);
 
   const isHome = path === '/' || path === '/index.html';
 
@@ -106,7 +113,7 @@ function App({ path }: { path: string }) {
       <ErrorBoundary>
         <div className="relative">
           <Spotlight />
-          {currentPost ? <PostPage post={currentPost} /> : <NotFound />}
+          {landing ? <PortfolioLanding page={landing} /> : currentPost ? <PostPage post={currentPost} /> : <NotFound />}
         </div>
         <Analytics />
         <SpeedInsights />
@@ -126,7 +133,7 @@ function App({ path }: { path: string }) {
             </Section>
 
             <Section id="services" label="How I can help">
-              <ul className="grid gap-5 sm:grid-cols-3">
+              <ul className="grid gap-5 sm:grid-cols-2">
                 {services.map(({ title, description }) => (
                   <li key={title} className="rounded-lg border border-slate-700 p-5">
                     <h3 className="font-semibold text-slate-100">{title}</h3>
@@ -134,7 +141,8 @@ function App({ path }: { path: string }) {
                   </li>
                 ))}
               </ul>
-              <a href={projectInquiry} className={`mt-5 ${primaryButton}`}>Discuss a project</a>
+              <a href={projectInquiry} className={`mt-5 ${primaryButton}`}
+                onClick={() => trackPortfolioClick('project_inquiry_click', 'services')}>Discuss a project</a>
             </Section>
 
             <div className="max-w-3xl">

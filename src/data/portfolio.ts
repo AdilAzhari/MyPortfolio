@@ -27,6 +27,19 @@ export const profile = {
 
 export const horizonFix = 'https://github.com/laravel/horizon/pull/1819';
 
+export const landingPages = {
+  kilat: {
+    path: '/work/kilat-car-wash',
+    title: 'Kilat Car Wash',
+    description: 'See how a multi-branch car wash handles QR bookings, live staff queues, and two customers competing for the last slot.',
+  },
+  recruiters: {
+    path: '/recruiters',
+    title: 'Adil Omer for hiring teams',
+    description: 'Backend-focused Laravel engineer. Download Adil’s résumé and review his work on Nexo 2.0, Laravel Horizon, and Kilat Car Wash.',
+  },
+};
+
 const inquiry = new URLSearchParams({
   subject: 'Laravel project inquiry',
   body: 'Hi Adil,\n\nI’d like help with:\n\nOur current tech stack:\n\nOur target timeline:\n',
@@ -44,8 +57,8 @@ export const services = [
     description: 'Connect payment gateways, webhooks, and third-party APIs with retry handling and automated tests.',
   },
   {
-    title: 'Reliability fixes',
-    description: 'Diagnose production bugs, fix duplicate requests and booking conflicts, and add regression tests.',
+    title: 'Laravel bug diagnosis and fix',
+    description: 'Start with one reproducible issue. I’ll document the cause, agree on the scope, and deliver a targeted fix with a regression test where applicable.',
   },
 ];
 
@@ -57,7 +70,7 @@ export const caseStudies = [
     role: 'I developed the QR booking flow and worked on the live queue and branch operations features.',
     image: '/projects/kilat.webp',
     imageAlt: 'Kilat Car Wash application screenshot',
-    href: '/writing/kilat-last-slot-race',
+    href: landingPages.kilat.path,
     link: 'Read the booking case study',
   },
   {
@@ -100,6 +113,7 @@ export const experience: Entry[] = [
       'Built the Vue 3, Inertia, and TypeScript frontend foundation and added a dedicated Node CI job.',
     ],
     tags: ['Laravel', 'PHP', 'MySQL', 'Redis', 'Vue 3', 'TypeScript', 'Pest'],
+    links: [{ label: 'Read the Nexo 2.0 engineering brief', href: '/writing/nexo-marketplace-rebuild' }],
   },
   {
     period: '2022 — Present',

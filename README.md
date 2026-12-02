@@ -71,6 +71,10 @@ GitHub Actions (`.github/workflows/ci.yml`) runs on every push and pull request:
 
 ## Deploying
 
+Vercel Web Analytics records portfolio click events on plans that support custom events:
+`project_inquiry_click`, `resume_click`, and `case_study_click`. An inquiry click
+opens an email draft. Count emails actually received separately when measuring leads.
+
 Pushing to `main` deploys automatically: the `deploy` job in `.github/workflows/ci.yml` runs after the checks pass and deploys with the Vercel CLI. It needs a `VERCEL_TOKEN` repository secret and skips itself (with a notice) when the secret is missing. Vercel's own Git integration is not used for this repo.
 
 To deploy by hand instead:

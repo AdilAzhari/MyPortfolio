@@ -1,6 +1,7 @@
 import { FileText, Mail, MapPin } from 'lucide-react';
-import { horizonFix, profile, projectInquiry } from '../data/portfolio';
+import { horizonFix, landingPages, profile, projectInquiry } from '../data/portfolio';
 import { useActiveSection } from '../hooks/useActiveSection';
+import { trackPortfolioClick } from '../utils/analytics';
 
 const sections = [
   { id: 'projects', label: 'Selected work' },
@@ -14,7 +15,7 @@ const sections = [
 const sectionIds = sections.map(({ id }) => id);
 
 export const primaryButton = 'inline-flex min-h-11 items-center gap-2 rounded-md bg-teal-300 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-teal-200 focus-visible:bg-teal-200';
-const secondaryButton = 'inline-flex min-h-11 items-center gap-2 rounded-md border border-slate-600 px-4 py-2 text-sm font-semibold text-slate-100 hover:border-teal-300 hover:text-teal-300';
+export const secondaryButton = 'inline-flex min-h-11 items-center gap-2 rounded-md border border-slate-600 px-4 py-2 text-sm font-semibold text-slate-100 hover:border-teal-300 hover:text-teal-300';
 
 export default function Sidebar() {
   const active = useActiveSection(sectionIds);
@@ -31,9 +32,10 @@ export default function Sidebar() {
             {`${profile.location} · ${profile.availability}`}
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href={projectInquiry} className={primaryButton}><Mail className="h-4 w-4" aria-hidden="true" />Discuss a project</a>
-            <a href={profile.resume} className={secondaryButton}><FileText className="h-4 w-4" aria-hidden="true" />View résumé</a>
+            <a href={projectInquiry} className={primaryButton} onClick={() => trackPortfolioClick('project_inquiry_click', 'hero')}><Mail className="h-4 w-4" aria-hidden="true" />Discuss a project</a>
+            <a href={profile.resume} className={secondaryButton} onClick={() => trackPortfolioClick('resume_click', 'hero')}><FileText className="h-4 w-4" aria-hidden="true" />View résumé</a>
           </div>
+          <a href={landingPages.recruiters.path} className="mt-4 inline-block text-sm font-medium text-teal-300 underline underline-offset-4">For hiring teams</a>
           <p className="mt-5 text-sm text-slate-300">
             School SaaS serving 500 students <span aria-hidden="true">·</span>{' '}
             <a href={horizonFix} className="text-teal-300 underline underline-offset-4">Merged fix in Laravel Horizon</a>
@@ -41,7 +43,8 @@ export default function Sidebar() {
         </div>
 
         <figure className="overflow-hidden rounded-xl border border-slate-700 bg-slate-800/50">
-          <a href="#kilat" className="block hover:text-teal-300" aria-label="Jump to Kilat Car Wash">
+          <a href={landingPages.kilat.path} className="block hover:text-teal-300" aria-label="View Kilat Car Wash case study"
+            onClick={() => trackPortfolioClick('case_study_click', 'hero', 'kilat')}>
             <img src="/projects/kilat.webp" width={640} height={400} alt="Kilat Car Wash application screenshot" className="w-full" fetchPriority="high" />
 
           </a>

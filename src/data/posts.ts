@@ -18,6 +18,25 @@ export interface Post {
 // Inline `code` in text blocks is rendered as <code>.
 export const posts: Post[] = [
   {
+    slug: 'nexo-marketplace-rebuild',
+    title: 'Nexo 2.0 marketplace rebuild',
+    date: '2026-12-02',
+    summary: 'What I owned in the Laravel marketplace rebuild at Sentients AI, why we chose explicit vendor scoping, and how I set up checks for the new foundation.',
+    project: 'Nexo 2.0 · Sentients AI',
+    link: { label: 'See my experience', href: '/#experience' },
+    tags: ['Laravel', 'Multi-tenancy', 'CI'],
+    body: [
+      { type: 'h', text: 'What I owned' },
+      { type: 'p', text: 'I assessed the legacy marketplace’s payment and vendor workflows, wrote the rebuild specification and architecture decisions, and set up the Laravel and frontend quality gates. I also built the Vue 3, Inertia, and TypeScript frontend foundation.' },
+      { type: 'h', text: 'A trade-off in vendor isolation' },
+      { type: 'p', text: 'The rebuild uses explicit vendor context. Calls that operate on vendor data must supply the vendor ID and fail closed if context is missing. Passing it through adds a little code to each workflow, but reviewers can see which vendor a query is for at the point where it runs.' },
+      { type: 'h', text: 'How I checked the foundation' },
+      { type: 'p', text: 'I configured CI to run Pint, Larastan at level 6, and Pest architecture tests. A dedicated Node job checks the TypeScript frontend. I cleared 11 dependency advisories that were blocking CI so the checks could run.' },
+      { type: 'h', text: 'Where the work stands' },
+      { type: 'p', text: 'The architecture, frontend foundation, and quality gates are in place. I’m continuing the rebuild at Sentients AI.' },
+    ],
+  },
+  {
     slug: 'idempotency-keys-per-user',
     title: 'An idempotency key is a promise, not a password',
     date: '2026-11-08',

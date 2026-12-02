@@ -73,6 +73,30 @@ test('home page is prerendered, hydrates and reacts to scrolling', async ({ page
   expect(problems).toEqual([]);
 });
 
+test('Kilat walkthrough shows one booking after two customers try the last slot', async ({ page }) => {
+  await page.goto('/work/kilat-car-wash/');
+  await page.getByText('Try the booking walkthrough').click();
+  await page.getByRole('button', { name: 'Book as customer 1' }).click();
+  await expect(page.getByRole('status')).toContainText('Customer 1 is confirmed');
+  await page.getByRole('button', { name: 'Try booking as customer 2' }).click();
+  await expect(page.getByRole('status')).toContainText('The staff queue still shows one booking');
+  await page.getByRole('button', { name: 'Reset' }).click();
+  await expect(page.getByRole('status')).toHaveText('No booking has been made yet.');
+});
+
+test('portfolio landing pages are prerendered with share previews', async ({ page, request }) => {
+  for (const [path, preview] of [['/work/kilat-car-wash', 'kilat-car-wash'], ['/recruiters', 'recruiters']]) {
+    const raw = await (await request.get(`${path}/`)).text();
+    expect(raw).toContain('<div id="root"><');
+    expect(raw).toContain(`<meta property="og:url" content="https://adilomer.xyz${path}"`);
+    expect(raw).toContain(`<meta property="og:image" content="https://adilomer.xyz/og/${preview}.png"`);
+    expect((await request.get(`/og/${preview}.png`)).headers()['content-type']).toBe('image/png');
+  }
+  await page.goto('/recruiters/');
+  await expect(page.getByRole('link', { name: 'View résumé' })).toHaveAttribute('href', '/resume/Adil_Omer_Resume.pdf');
+  await expect(page.getByRole('link', { name: 'Nexo 2.0 marketplace rebuild' })).toHaveAttribute('href', '/writing/nexo-marketplace-rebuild');
+});
+
 for (const post of posts) {
   test(`post "${post.slug}" is prerendered with its own meta`, async ({ page, request }) => {
     const raw = await (await request.get(`/writing/${post.slug}/`)).text();

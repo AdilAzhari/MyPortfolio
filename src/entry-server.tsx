@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 import App from './App';
-import { profile } from './data/portfolio';
+import { landingPages, profile } from './data/portfolio';
 import { posts } from './data/posts';
 import { formatDate } from './utils/date';
 
@@ -16,6 +16,7 @@ export interface PageMeta {
   url: string;
   type: 'website' | 'article';
   noindex?: boolean;
+  shareImage?: { url: string; alt: string };
   jsonLd?: Record<string, unknown>;
   /** Generated social preview; written to dist/<file> and used for og:image. */
   ogImage?: { file: string; url: string; alt: string; title: string; summary: string; project: string; date: string };
@@ -47,6 +48,16 @@ export const pages: PageMeta[] = [
     type: 'website',
     noindex: true,
   },
+  ...Object.entries(landingPages).map(([key, page]): PageMeta => ({
+    ...page,
+    file: `${page.path.slice(1)}/index.html`,
+    url: `${SITE}${page.path}`,
+    type: 'website',
+    shareImage: {
+      url: `${SITE}/og/${key === 'kilat' ? 'kilat-car-wash' : 'recruiters'}.png`,
+      alt: key === 'kilat' ? 'Kilat Car Wash bookings and live wash queues, alongside a screenshot of the application' : page.title,
+    },
+  })),
   ...posts.map((post): PageMeta => ({
     path: `/writing/${post.slug}`,
     file: `writing/${post.slug}/index.html`,
